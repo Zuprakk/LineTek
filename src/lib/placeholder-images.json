@@ -1,0 +1,40 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "A composite image showcasing the product development lifecycle. On the left, digital design elements like PCB layouts and CAD drawings. In the center, a 3D render of a fully integrated product with a semi-transparent housing revealing the internal PCB and cable connections. On the right, physical production elements like an SMT assembly line and 3D printed parts.",
+      "imageUrl": "https://images.unsplash.com/photo-1676276374782-39159bc5e7b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwcm9kdWN0JTIwZGV2ZWxvcG1lbnQlMjBsaWZlY3ljbGV8ZW58MHx8fHwxNzY4NjU2NTg1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "product development lifecycle"
+    },
+    {
+      "id": "service-electronics-design",
+      "description": "Close-up of a complex printed circuit board (PCB) with many components.",
+      "imageUrl": "https://images.unsplash.com/photo-1667670778881-537035257bd8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2lyY3VpdCUyMGJvYXJkfGVufDB8fHx8MTc2Nzk1NDg3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "circuit board"
+    },
+    {
+      "id": "service-pcb-manufacturing",
+      "description": "A 3D printer in action, creating a prototype.",
+      "imageUrl": "https://images.unsplash.com/photo-1611505982706-9ebc79e5d3f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHwzZCUyMHByaW50ZXJ8ZW58MHx8fHwxNzY3OTE4OTMyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "3d printer"
+    },
+    {
+      "id": "service-embedded-systems",
+      "description": "A robotic arm working on a circuit board, symbolizing custom solutions.",
+      "imageUrl": "https://images.unsplash.com/photo-1649829726631-fcd218631ab5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyb2JvdGljcyUyMGF1dG9tYXRpb258ZW58MHx8fHwxNzY3ODk1NTQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "robotics automation"
+    },
+    {
+      "id": "differentiators-image",
+      "description": "Engineers collaborating on a technical blueprint.",
+      "imageUrl": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxlbmdpbmVlcnMlMjBjb2xsYWJvcmF0aW5nfGVufDB8fHx8MTc2Nzk1NjY4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "engineers collaborating"
+    },
+    {
+      "id": "contact-map",
+      "description": "A stylized map showing a location in Ankara, Turkey.",
+      "imageUrl": "https://images.unsplash.com/photo-1519500099198-fd81846b8f03?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHwzcmF2ZWwlMjBtYXB8ZW58MHx8fHwxNzY3ODg3NDI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "travel map"
+    }
+  ]
+}

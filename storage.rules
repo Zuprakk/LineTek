@@ -1,0 +1,40 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Allow read access to all files (for serving uploaded files)
+    match /{allPaths=**} {
+      allow read: if true;
+    }
+    
+    // Specific rules for quote uploads
+    match /quotes/{fileName} {
+      // Public users can upload files to the quotes folder, but with strict validation
+      allow create: if 
+        // Ensure user is not authenticated for public uploads
+        request.auth == null &&
+        // Validate file size (max 10MB = 10,485,760 bytes)
+        request.resource.size < 10 * 1024 * 1024 &&
+        // Validate content type
+        (request.resource.contentType.matches('application/pdf') ||
+         request.resource.contentType.matches('image/.*') ||
+         request.resource.contentType.matches('application/zip') ||
+         request.resource.contentType.matches('application/x-zip-compressed') ||
+         request.resource.contentType.matches('application/octet-stream') ||
+         request.resource.contentType.matches('model/step') ||
+         request.resource.contentType.matches('model/stl') ||
+         request.resource.contentType.matches('model/iges')) &&
+        // Validate file name format (prevent directory traversal)
+        fileName.matches('^[a-zA-Z0-9_-]+\\.[a-zA-Z0-9]+$') &&
+        // Prevent overwriting existing files
+        !resource.exists;
+        
+      // Only authenticated admin users can list or delete files
+      allow list, delete: if 
+        request.auth != null && 
+        request.auth.token.admin == true;
+        
+      // Allow read access for all users (to serve the files)
+      allow read: if true;
+    }
+  }
+}

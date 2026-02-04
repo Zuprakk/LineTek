@@ -1,0 +1,119 @@
+
+{
+  "entities": {
+    "QuoteSubmission": {
+      "title": "Quote Submission",
+      "description": "A request for a project quote submitted by a user.",
+      "type": "object",
+      "properties": {
+        "contactInfo": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string",
+              "format": "email"
+            },
+            "company": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "email"
+          ]
+        },
+        "projectDetails": {
+          "type": "object",
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "service",
+            "description"
+          ]
+        },
+        "fileNames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "new",
+            "under_review",
+            "clarification_needed",
+            "approved",
+            "rejected"
+          ]
+        }
+      },
+      "required": [
+        "contactInfo",
+        "projectDetails",
+        "createdAt",
+        "status"
+      ]
+    },
+    "Mail": {
+      "title": "Mail Document",
+      "description": "A document to be created in Firestore to trigger an email via the 'Trigger Email' extension.",
+      "type": "object",
+      "properties": {
+        "to": {
+          "type": "string",
+          "description": "The recipient's email address."
+        },
+        "template": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The name of the email template to use (e.g., 'approved', 'rejected')."
+            },
+            "data": {
+              "type": "object",
+              "description": "An object containing data for the email template's variables."
+            }
+          }
+        }
+      },
+      "required": [
+        "to",
+        "template"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "email-password"
+    ]
+  },
+  "firestore": {
+    "/quotes/{quoteId}": {
+      "schema": {
+        "$ref": "#/entities/QuoteSubmission"
+      },
+      "description": "Collection of all quote requests submitted by users."
+    },
+    "/mail/{mailId}": {
+      "schema": {
+        "$ref": "#/entities/Mail"
+      },
+      "description": "Collection used by the 'Trigger Email' extension to send emails."
+    }
+  }
+}

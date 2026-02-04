@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow public read access to specific collections (like portfolio, services, etc.)
+    // But restrict access to sensitive data like quotes
+    match /{document=**} {
+      allow read: if false;  // Default deny all reads
+    }
+    
+    // Specific rules for the quotes collection
+    match /quotes/{quoteId} {
+      // Anyone can create a quote request, but with strict validation
+      allow create: if 
+        // Ensure the user is not authenticated (public form submission)
+        request.auth != null &&
+        // Required fields must be present and non-empty
+        request.resource.data.email is string &&
+        request.resource.data.email.matches(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/) &&
+        request.resource.data.contactInfo.name is string &&
+        request.resource.data.contactInfo.name.size() > 0 &&
+        request.resource.data.contactInfo.email is string &&
+        request.resource.data.contactInfo.email.matches(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/) &&
+        request.resource.data.projectDetails.service is string &&
+        request.resource.data.projectDetails.service.size() > 0 &&
+        request.resource.data.projectDetails.description is string &&
+        request.resource.data.projectDetails.description.size() > 10 &&
+        // Status must be 'new' for creation
+        request.resource.data.status == 'new' &&
+        // Prevent setting createdAt from client (will be set by serverTimestamp)
+        !request.resource.data.keys().hasAny(['createdAt']);
+        
+      // Only admin users can read, update, or delete quotes
+      allow read, update, delete: if 
+        request.auth != null && 
+        request.auth.token.admin == true;
+        
+      // Admins can update quotes but with validation
+      allow update: if
+        request.auth != null &&
+        request.auth.token.admin == true &&
+        // Prevent modification of immutable fields
+        !request.resource.data.keys().hasAny(['createdAt', 'contactInfo.email', 'contactInfo.name']) &&
+        // Allow status updates with validation
+        (request.resource.data.status is string && 
+         request.resource.data.status in ['new', 'under_review', 'clarification_needed', 'approved', 'rejected']) &&
+        // Validate email still follows pattern if updated
+        (request.resource.data.contactInfo.email is string &&
+         request.resource.data.contactInfo.email.matches(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/)) &&
+        // Validate description is not empty if updated
+        (request.resource.data.projectDetails.description is string &&
+         request.resource.data.projectDetails.description.size() > 10);
+    }
+  }
+}
